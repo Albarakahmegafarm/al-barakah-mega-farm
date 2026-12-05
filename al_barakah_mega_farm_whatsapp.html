@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#123d2b" />
+  <title>AL BARAKAH MEGA FARM</title>
+  <style>
+    :root{--green:#123d2b;--green2:#1d5b3e;--gold:#c9a44c;--cream:#fbf7eb;--ink:#203328;--muted:#6b786e;--line:#e6dfce}
+    *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#f7f3e8 0%,#fffdf7 55%,#f5f0e2 100%);color:var(--ink);font:15px/1.6 Arial,sans-serif}
+    header{background:linear-gradient(120deg,#0b291c,#174a32 58%,#236644);color:#fff;padding:25px 18px 30px;box-shadow:0 8px 28px #0e302226}
+    .wrap{max-width:1080px;margin:auto;padding:0 16px}.brand{display:flex;align-items:center;gap:13px}.logo{width:62px;height:62px;border-radius:18px;overflow:hidden;background:var(--gold);display:grid;place-items:center;flex:0 0 62px;border:2px solid #f0d58b;box-shadow:0 5px 16px #0003}.logo img{width:100%;height:100%;object-fit:cover;display:block}
+    h1{font-size:clamp(22px,4vw,34px);margin:0;letter-spacing:.5px}header p{margin:5px 0 0;color:#e9e2ce}
+    nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}nav button,.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--gold);color:#173c2b;font-weight:700;cursor:pointer}
+    nav button{background:#ffffff16;color:#fff;border:1px solid #ffffff42;box-shadow:none}nav button.active{background:linear-gradient(135deg,#f0d58b,#c9a44c);color:#173c2b;box-shadow:0 4px 12px #0002}
+    main{padding:28px 0 54px}.panel{background:#fff;border:1px solid #e9e1ce;border-radius:20px;padding:22px;margin:0 0 20px;box-shadow:0 10px 30px #243b2910}
+    h2{color:var(--green);margin:0 0 8px;font-size:22px}h3{margin:0 0 6px;color:var(--green)}.muted{color:var(--muted)}.notice{background:#fff8df;border:1px solid #ead89e;padding:12px 14px;border-radius:10px;margin:12px 0}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.animal{border:1px solid var(--line);border-radius:17px;overflow:hidden;background:#fff;box-shadow:0 5px 18px #243b290d;transition:transform .2s,box-shadow .2s}.animal:hover{transform:translateY(-4px);box-shadow:0 12px 25px #243b2918}.animal img{width:100%;height:165px;object-fit:cover;background:#eee;display:block}.animal .body{padding:15px}.price{font-weight:bold;color:var(--green2)}label{display:block;font-weight:700;margin:12px 0 5px}input,select,textarea{width:100%;padding:12px;border:1px solid #d8d4c8;border-radius:9px;background:#fff;font:inherit}input[type=file]{padding:8px}input[type=checkbox]{width:auto}
+    .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.btn{margin-top:14px}.btn.secondary{background:#edf2eb;color:var(--green)}.btn:disabled{opacity:.55;cursor:not-allowed}
+    .hidden{display:none!important}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}.stat{min-width:0;padding:16px;background:linear-gradient(145deg,#f7f5ec,#eef4ec);border:1px solid #e4e8d9;border-radius:15px;text-align:center;color:#56665b}.stat strong{display:block;font-size:clamp(20px,3vw,27px);color:var(--green);margin-bottom:3px}
+    .animal input[type=radio]{width:auto}.choice{display:flex;align-items:center;gap:8px;margin:8px 0}.choice label{margin:0;font-weight:500}.foot{background:#103322;color:#eee;padding:22px 0}.foot a{color:#f2d78d}.support{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.support a,.support button{display:block;text-align:center;text-decoration:none;padding:13px;border-radius:10px;background:var(--gold);color:#183b2a;font-weight:bold;border:0}.support .disabled{opacity:.5;pointer-events:none}
+    .status{font-size:13px;margin-top:8px}.good{color:#176b3a}.bad{color:#b42318}.home-banner{width:100%;height:auto;max-height:330px;object-fit:cover;display:block;border-radius:16px;margin:0 0 16px;box-shadow:0 8px 22px #243b2920}.welcome-tag{display:inline-block;background:#edf5ed;color:#1d5b3e;border:1px solid #d8e8d8;padding:5px 11px;border-radius:30px;font-size:12px;font-weight:700;letter-spacing:.5px;margin-bottom:9px}.welcome-copy{font-size:15px;color:#56665b;margin:0 0 8px}.animal .choice{padding-top:2px}
+    @media(max-width:520px){header{padding-top:18px}.panel{padding:16px;border-radius:17px}nav button{flex:1;padding:10px 8px;font-size:13px}.logo{width:52px;height:52px;flex-basis:52px}.stats{gap:7px}.stat{padding:11px 6px;font-size:12px}.animal img{height:155px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><div class="logo"><img src="https://i.ibb.co/MkSTNyQD/1796247456186.jpg" alt="AL BARAKAH MEGA FARM Logo"></div><div><h1>AL BARAKAH MEGA FARM</h1><p>Behtareen janwar, bharosemand khidmat</p></div></div>
+    <nav id="tabs">
+      <button class="active" data-page="home">Home</button>
+      <button data-page="buy">Janwar Kharidein</button>
+      <button data-page="farm">Mera Farm</button>
+      <button data-page="eggs">Anday Farokht</button>
+      <button data-page="history">History</button>
+      <button data-page="profile">Profile</button>
+      <button data-page="support">Support</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="home" class="page">
+    <div class="panel">
+      <img class="home-banner" src="https://i.ibb.co/HLLXktDw/1796292660089.jpg" alt="AL BARAKAH MEGA FARM Banner">
+      <span class="welcome-tag">KHUSH AAMDEED · AAPKA BHAROSEMAND FARM</span>
+      <h2>AL BARAKAH MEGA FARM mein khush aamdeed</h2>
+      <p class="welcome-copy">Behtareen janwar, bharosemand khidmat. Apne pasandeeda janwar dekhein aur asani se request bhejein.</p>
+      <h2 style="margin-top:18px">Hamare Janwar</h2>
+      <div class="grid">
+        <article class="animal"><img src="https://i.ibb.co/R4bJVfcw/49cde770-acad-4371-876a-0b1ec14d5433-copied-media-2.jpg" alt="Murgi"><div class="body"><h3>Murgi</h3><div class="price">Kharid qeemat: Rs. 500</div></div></article>
+        <article class="animal"><img src="https://i.ibb.co/gqBNrQn/fc2991d2-2227-4fe1-828a-a55ce68a6f23-copied-media-2.jpg" alt="Batakh"><div class="body"><h3>Batakh</h3><div class="price">Kharid qeemat: Rs. 450</div></div></article>
+        <article class="animal"><img src="https://i.ibb.co/mCzgL5M9/1796252316349.jpg" alt="Bater"><div class="body"><h3>Bater</h3><div class="price">Kharid qeemat: Rs. 180</div></div></article>
+      </div>
+      <div class="stats"><div class="stat"><strong>3</strong>Janwaron ki qisamain</div><div class="stat"><strong>2</strong>Asaan payment methods</div><div class="stat"><strong>24 ghantay</strong>Har janwar ka alag timer</div></div>
+    </div>
+  </section>
+
+  <section id="buy" class="page hidden">
+    <div class="panel"><h2>Janwar Kharidein</h2><p class="muted">Janwar select karein, quantity likhein aur payment ki tafseel bhejein.</p>
+      <div class="grid">
+        <article class="animal"><img src="https://i.ibb.co/R4bJVfcw/49cde770-acad-4371-876a-0b1ec14d5433-copied-media-2.jpg" alt="Murgi"><div class="body"><h3>Murgi</h3><p class="price">Rs. 500 per janwar</p><div class="choice"><input type="radio" name="animal" value="Murgi" checked><label>Murgi select karein</label></div></div></article>
+        <article class="animal"><img src="https://i.ibb.co/gqBNrQn/fc2991d2-2227-4fe1-828a-a55ce68a6f23-copied-media-2.jpg" alt="Batakh"><div class="body"><h3>Batakh</h3><p class="price">Rs. 450 per janwar</p><div class="choice"><input type="radio" name="animal" value="Batakh"><label>Batakh select karein</label></div></div></article>
+        <article class="animal"><img src="https://i.ibb.co/mCzgL5M9/1796252316349.jpg" alt="Bater"><div class="body"><h3>Bater</h3><p class="price">Rs. 180 per janwar</p><div class="choice"><input type="radio" name="animal" value="Bater"><label>Bater select karein</label></div></div></article>
+      </div>
+      <div class="row"><div><label>Quantity</label><input id="buyQty" type="number" min="1" value="1"></div><div><label>Payment method</label><select id="buyMethod"><option>Easypaisa</option><option>NayaPay</option></select></div></div>
+      <label>Transaction ID</label><input id="transactionId" placeholder="Transaction ID likhein">
+      <label>Payment slip upload karein</label><input id="buySlip" type="file" accept="image/*,.pdf">
+      <p class="notice">Payment number: <b>03407798623</b> (Easypaisa / NayaPay). Sirf transaction ID ya screenshot payment ka final saboot nahin; admin apne account mein payment verify karega.</p>
+      <button class="btn" onclick="demoSubmit('buy')">Kharidari ki request bhejein</button><div id="buyMsg" class="status"></div>
+    </div>
+  </section>
+
+  <section id="farm" class="page hidden"><div class="panel"><h2>Mera Farm</h2><p class="muted">Neeche diye gaye numbers sirf demo hain. Live quantity Firebase database se aani chahiye.</p><div class="grid">
+    <article class="animal"><img src="https://i.ibb.co/R4bJVfcw/49cde770-acad-4371-876a-0b1ec14d5433-copied-media-2.jpg" alt="Murgi"><div class="body"><h3>Murgi</h3><div class="price">Demo quantity: 12</div></div></article>
+    <article class="animal"><img src="https://i.ibb.co/gqBNrQn/fc2991d2-2227-4fe1-828a-a55ce68a6f23-copied-media-2.jpg" alt="Batakh"><div class="body"><h3>Batakh</h3><div class="price">Demo quantity: 5</div></div></article>
+    <article class="animal"><img src="https://i.ibb.co/mCzgL5M9/1796252316349.jpg" alt="Bater"><div class="body"><h3>Bater</h3><div class="price">Demo quantity: 20</div></div></article>
+  </div><div class="notice">Har khareeday gaye janwar ka alag record aur 24 ghantay ka server-side timer banana hoga. Customer janwar farokht nahin kar sakta.</div></div></section>
+
+
+<section id="eggs" class="page hidden">
+  <div class="panel" style="background:linear-gradient(145deg,#fffdf5,#fff8e5);border:2px solid #c9a44c;box-shadow:0 10px 30px #c9a44c22">
+    <div style="text-align:center;padding:10px 0 18px">
+      <span class="welcome-tag">GOLDEN PREMIUM COLLECTION</span>
+      <h2 style="font-size:26px;color:#9b7424">Anday Farokht Karein</h2>
+      <p class="muted">Apne farm ke anday select karein aur farokht ki request bhejein.</p>
+    </div>
+
+    <div class="grid">
+      <article class="animal" style="border:2px solid #d9b85e">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_eggs.jpg" alt="Chicken ke Anday">
+        <div class="body">
+          <h3>Chicken ke Anday</h3>
+          <div class="choice">
+            <input type="radio" name="eggType" value="Chicken ke Anday" checked>
+            <label>Chicken ke Anday select karein</label>
+          </div>
+        </div>
+      </article>
+
+      <article class="animal" style="border:2px solid #d9b85e">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Duck_eggs.jpg" alt="Batakh ke Anday">
+        <div class="body">
+          <h3>Batakh ke Anday</h3>
+          <div class="choice">
+            <input type="radio" name="eggType" value="Batakh ke Anday">
+            <label>Batakh ke Anday select karein</label>
+          </div>
+        </div>
+      </article>
+
+      <article class="animal" style="border:2px solid #d9b85e">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Quail_eggs.jpg" alt="Bater ke Anday">
+        <div class="body">
+          <h3>Bater ke Anday</h3>
+          <div class="choice">
+            <input type="radio" name="eggType" value="Bater ke Anday">
+            <label>Bater ke Anday select karein</label>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="notice" style="background:#fff8df;border:1px solid #d9b85e;margin-top:20px">
+      <h3 style="color:#9b7424">Farokht ki Tafseel</h3>
+
+      <div class="row">
+        <div>
+          <label>Andon ki quantity</label>
+          <input id="eggQty" type="number" min="1" value="1">
+        </div>
+        <div>
+          <label>Payment receive karne ka tareeqa</label>
+          <select id="eggMethod">
+            <option>Easypaisa</option>
+            <option>NayaPay</option>
+          </select>
+        </div>
+      </div>
+
+      <label>Apna account number</label>
+      <input id="eggAccount" inputmode="numeric" placeholder="Account number">
+
+      <label>Account holder ka naam</label>
+      <input id="eggHolder" placeholder="Account holder ka naam">
+
+      <button class="btn" style="width:100%;background:linear-gradient(135deg,#f0d58b,#c9a44c);padding:14px" onclick="demoSubmit('eggs')">
+        Anday Farokht Ki Request Bhejein
+      </button>
+
+      <div id="eggMsg" class="status"></div>
+    </div>
+
+    <p class="muted" style="text-align:center;font-size:13px">
+      Andon ki qeemat aur payment rate admin settings mein tay honge.
+    </p>
+  </div>
+</section>
+
+
+  <section id="history" class="page hidden"><div class="panel"><h2>History</h2><p>Yahan aapki purchase requests, egg sale requests, admin status aur payment slip ka record nazar aayega.</p><div id="historyList" class="muted">Abhi demo history khaali hai.</div></div></section>
+  <section id="profile" class="page hidden"><div class="panel"><h2>Profile</h2>
+  <div class="notice">
+  <h3>Customer Account</h3>
+
+  <label>Username (3-20 characters)</label>
+  <input id="signupUsername" autocomplete="username" placeholder="Misal: FarmUser123">
+
+  <label>Email Address</label>
+  <input id="loginEmail" type="email" placeholder="Apna email likhein">
+
+  <label>Password</label>
+  <input id="loginPassword" type="password" placeholder="Apna password likhein">
+
+  <button class="btn" onclick="farmSignInButton()">Sign In</button>
+
+<button class="btn secondary" onclick="farmSignUpButton()">Create New Account</button>
+<button class="btn secondary" onclick="farmSignOutButton()">Logout</button>
+  <div id="loginMsg" class="status"></div>
+  <div id="accountState" class="status">Abhi koi account login nahi hai.</div>
+</div>
+<h3>Forgot Password?</h3>
+<p>Apna registered email likhein.</p>
+<label>Email Address</label>
+<input id="resetEmail" type="email" placeholder="Apna email likhein">
+<button class="btn" onclick="forgotFarmPassword()">Reset Password</button>
+<div id="resetMsg" class="status"></div>
+</div><label>Username</label><input placeholder="Aapka username"><label>Mobile number</label><input placeholder="03XXXXXXXXX"><label>Profile photo</label><input type="file" accept="image/*"><div class="notice">Profile ki mazeed settings, mobile verification, referral aur account deletion aglay marhalay mein secure Firebase rules ke sath add ki jayengi.</div></div></section>
+  <section id="support" class="page hidden"><div class="panel"><h2>Support</h2><div class="support">
+    <a href="https://wa.me/923464721716" target="_blank" rel="noopener">Admin Support</a>
+    <a href="https://chat.whatsapp.com/JsnZKVS9wQm1qfO8W1DVdb?s=cl&p=a&iam=2" target="_blank" rel="noopener">WhatsApp Community</a>
+    <a href="https://whatsapp.com/channel/0029VbEqVVb4o7qQLLlZol3v" target="_blank" rel="noopener noreferrer">Follow AL BARAKAH MEGA FARM on WhatsApp</a>
+    <a href="https://wa.me/923407798623" target="_blank" rel="noopener">Super Admin WhatsApp</a>
+  </div></div></section>
+</main>
+<footer class="foot"><div class="wrap">AL BARAKAH MEGA FARM · Pakistan · <a href="https://whatsapp.com/channel/0029VbEqVVb4o7qQLLlZol3v" target="_blank" rel="noopener noreferrer">WhatsApp Channel</a></div></footer>
+
+<script type="module">
+  // Firebase project configuration. Is config ko public client-side rakhna theek hai;
+  // asli security Firebase Auth, Firestore Rules aur server-side role checks se hogi.
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+  import {
+  getAuth,
+  sendPasswordResetEmail,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  signOut,
+  deleteUser,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import {
+  getFirestore,
+  collection,
+  addDoc,
+  doc,
+  getDoc,
+  runTransaction,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCk1k7Pe6K2rhUzIJ30oXGsG4HhZU43mmA",
+    projectId: "al-barakah-mega-farm-a0de41",
+    authDomain: "al-barakah-mega-farm-a0de41.firebaseapp.com",
+    storageBucket: "al-barakah-mega-farm-a0de41.firebasestorage.app",
+    messagingSenderId: "356773472178",
+    appId: "1:356773472178:web:5b0eb827eeb909fd1da6ab",
+    measurementId: "G-KEDDBFF09H"
+    // Agar aapke Firebase Console mein web apiKey bhi diya gaya hai to
+    // yahan apiKey: "YOUR_FIREBASE_WEB_API_KEY" add karein.
+  };
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  isSupported().then(ok => { if(ok) getAnalytics(app); }).catch(()=>{});
+  // Auth aur Firestore initialize hain. Storage abhi enable nahi, is liye slip upload demo hai.
+  // Production mein requests ko authenticated user UID ke sath Firestore mein save karein.
+  window.firebaseReady = true;
+  window.resetFarmPassword = async function(email) {
+  try {
+    await sendPasswordResetEmail(auth, email);
+    return "Password reset link aapke email par bhej diya gaya hai.";
+  } catch (error) {
+    return "Error: " + error.message;
+  }
+};
+window.submitEggSaleRequest = async function(eggType, quantity) {
+  const user = auth.currentUser;
+
+  if (!user) {
+    throw new Error("Pehle apne account mein login karein.");
+  }
+
+  const qty = Number(quantity);
+
+  if (!eggType || !Number.isInteger(qty) || qty < 1) {
+    throw new Error("Andon ki sahi quantity select karein.");
+  }
+
+  await addDoc(collection(db, "eggSaleRequests"), {
+    customerId: user.uid,
+    eggType: eggType,
+    quantity: qty,
+    status: "pending",
+    createdAt: serverTimestamp()
+  });
+
+  return "Aapki request Firebase mein save ho gayi hai.";
+};
+  window.farmSignIn = async function(email, password) {
+    return await signInWithEmailAndPassword(auth, email, password);
+  };
+
+  window.farmSignUp = async function(username, email, password) {
+    const cleanUsername = username.trim();
+    const usernameLower = cleanUsername.toLowerCase();
+    if (!/^[a-zA-Z0-9_]{3,20}$/.test(cleanUsername)) {
+      throw new Error('Username 3 se 20 characters ka ho; sirf English letters, numbers aur underscore istemal karein.');
+    }
+    const credential = await createUserWithEmailAndPassword(auth, email, password);
+    try {
+      await runTransaction(db, async (transaction) => {
+        const usernameRef = doc(db, 'usernames', usernameLower);
+        const userRef = doc(db, 'users', credential.user.uid);
+        const usernameSnapshot = await transaction.get(usernameRef);
+        if (usernameSnapshot.exists()) {
+          throw new Error('Yeh username pehle se kisi aur ne le rakha hai. Doosra username choose karein.');
+        }
+        transaction.set(usernameRef, {
+          uid: credential.user.uid,
+          createdAt: serverTimestamp()
+        });
+        transaction.set(userRef, {
+          username: cleanUsername,
+          mobile: '',
+          createdAt: serverTimestamp()
+        });
+      });
+      return credential;
+    } catch (error) {
+      try { await deleteUser(credential.user); } catch (_) {}
+      throw error;
+    }
+  };
+
+  onAuthStateChanged(auth, async (user) => {
+    const state = document.getElementById('accountState');
+    if (!state) return;
+    if (!user) {
+      state.textContent = 'Abhi koi account login nahi hai.';
+      state.className = 'status';
+      return;
+    }
+    try {
+      const profileSnap = await getDoc(doc(db, 'users', user.uid));
+      const username = profileSnap.exists() ? profileSnap.data().username : 'Profile abhi tayyar nahi';
+      state.textContent = 'Login: ' + username + ' (' + user.email + ')';
+      state.className = 'status good';
+    } catch (error) {
+      state.textContent = 'Account login hai, lekin profile load nahi hui: ' + error.message;
+      state.className = 'status bad';
+    }
+  });
+
+  window.farmSignOut = async function() {
+    return await signOut(auth);
+  };
+  window.firebaseServices = { auth, db };
+</script>
+<script>
+  const pages = document.querySelectorAll('.page');
+  document.querySelectorAll('#tabs button').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('#tabs button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    pages.forEach(p=>p.classList.toggle('hidden',p.id!==btn.dataset.page));
+  }));
+  async function farmSignInButton(){
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  const msg = document.getElementById('loginMsg');
+
+  try {
+    if(!email || !password) throw new Error('Email aur password likhein.');
+    await window.farmSignIn(email, password);
+    msg.textContent = 'Login kamyab ho gaya!';
+    msg.className = 'status good';
+  } catch(error) {
+    msg.textContent = error.message;
+    msg.className = 'status bad';
+  }
+}
+
+async function farmSignOutButton(){
+  const msg = document.getElementById('loginMsg');
+  try {
+    if (typeof window.farmSignOut !== 'function') throw new Error('Firebase abhi load nahi hua.');
+    await window.farmSignOut();
+    msg.textContent = 'Aap logout ho gaye hain.';
+    msg.className = 'status good';
+  } catch(error) {
+    msg.textContent = 'Logout nahi ho saka: ' + error.message;
+    msg.className = 'status bad';
+  }
+}
+
+async function farmSignUpButton(){
+  const username = document.getElementById('signupUsername').value.trim();
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  const msg = document.getElementById('loginMsg');
+
+  try {
+    if(!username || !email || !password) throw new Error('Username, email aur password teeno likhein.');
+    if(password.length < 6) throw new Error('Password kam az kam 6 characters ka ho.');
+    await window.farmSignUp(username, email, password);
+    msg.textContent = 'Naya account aur unique username kamyabi se save ho gaya!';
+    msg.className = 'status good';
+  } catch(error) {
+    msg.textContent = error.message;
+    msg.className = 'status bad';
+  }
+}
+async function forgotFarmPassword(){
+  const email = document.getElementById('resetEmail').value.trim();
+  const msg = document.getElementById('resetMsg');
+
+  if(!email){
+    msg.textContent = 'Apna email address likhein.';
+    msg.className = 'status bad';
+    return;
+  }
+
+  if(typeof window.resetFarmPassword !== 'function'){
+    msg.textContent = 'Firebase abhi load nahi hua. Dobara koshish karein.';
+    msg.className = 'status bad';
+    return;
+  }
+
+  msg.textContent = 'Reset link bheja ja raha hai...';
+  const result = await window.resetFarmPassword(email);
+  msg.textContent = result;
+  msg.className = result.startsWith('Error:') ? 'status bad' : 'status good';
+}
+  async function demoSubmit(kind){
+  const msg = document.getElementById(
+    kind === 'buy' ? 'buyMsg' : 'eggMsg'
+  );
+
+  if(kind === 'buy'){
+    const qty = Number(document.getElementById('buyQty').value);
+
+    if(!qty || qty < 1){
+      msg.textContent = 'Durust quantity likhein.';
+      msg.className = 'status bad';
+      return;
+    }
+
+    if(!document.getElementById('transactionId').value.trim()){
+      msg.textContent = 'Transaction ID zaroor likhein.';
+      msg.className = 'status bad';
+      return;
+    }
+
+    if(!document.getElementById('buySlip').files.length){
+      msg.textContent = 'Payment slip upload karein.';
+      msg.className = 'status bad';
+      return;
+    }
+
+    msg.textContent = 'Buy request abhi demo mode mein hai.';
+    msg.className = 'status good';
+    return;
+  }
+
+  const qty = Number(document.getElementById('eggQty').value);
+  const selectedEgg = document.querySelector(
+    'input[name="eggType"]:checked'
+  );
+
+  if(!qty || qty < 1 || !selectedEgg){
+    msg.textContent = 'Anday ki qisam aur durust quantity select karein.';
+    msg.className = 'status bad';
+    return;
+  }
+
+  if(typeof window.submitEggSaleRequest !== 'function'){
+    msg.textContent = 'Firebase load nahi hua. Dobara koshish karein.';
+    msg.className = 'status bad';
+    return;
+  }
+
+  msg.textContent = 'Request save ho rahi hai...';
+  msg.className = 'status';
+
+  try {
+    const result = await window.submitEggSaleRequest(
+      selectedEgg.value,
+      qty
+    );
+
+    msg.textContent = result;
+    msg.className = 'status good';
+
+  } catch(error) {
+    msg.textContent = 'Request save nahi hui: ' + error.message;
+    msg.className = 'status bad';
+  }
+}
+</script>
+</body>
+</html>
